@@ -4,44 +4,61 @@ class stu:
         self.student = {}
 
     def addStudent(self):
-        # self.stu_id = stu_id
-        # self.name = name
-        # self.mark = mark
-        if self.student == None:
-            return 0
+        self.stu_id = int(input("Enter the roll number: "))
+        self.name = input("Enter the Student name: ")
+        self.mark = int(input("Enter the mark of student: "))
+
+        #grade calculation
+        if self.mark >= 90:
+            self.grade = "A"
+        elif self.mark >= 50:
+            self.grade = "Pass"
         else:
-            self.stu_id = int(input("Enter the roll number: "))
-            self.name = input("Enter the Student name: ")
-            self.mark = int(input("Enter the mark of student: "))
-            self.student[self.stu_id] = {"name": self.name,"marks": self.mark}
-            # break
+            self.grade = "Fail"
+            
+        #storing the information
+        self.student[self.stu_id] = {"name": self.name,"mark": self.mark, "grade" : self.grade}
         
     def view_stu(self,input_id):
+        # self.input_id = input_id
+        # for i,j in self.student.items():
+        #     if self.input_id != i:
+        #         print("no id found")
+        #     if self.input_id == i:
+        #         print(f"Student Roll Number: {i}")
+        #         for k in j:
+        #             print(k.title(),j[k] , end="|")
+        #         print()
+        if input_id in self.student:
+            data = self.student[input_id]
+            print(f"\nStudent Roll Number: {input_id}")
+            print(f"Name: {data["name"]} | Mark: {data["mark"]} | Grade: {data["grade"]}")
+        else:
+            print("No ID found")
 
-        self.input_id = input_id
-        n = len(self.student["stu_id"])
-        for i in range(0,n):
-            if self.input_id != self.student[i]:
-                print("no id found")
-            else:
-                self.input_id == self.student[i]
-                print(self.student[i]["name"])
-                print(self.student[i]["mark"])
-                break
-  
+    def view_all(self):
+        if not self.student:
+            print("No Students found")
+
+        for id,data in self.student.items():
+            print(f"Student Roll: {id} | Name: {data["name"]} | Mark: {data["mark"]} | Grade: {data["grade"]}")
+            
 obj = stu()
 while True:
     print("1. Add Student")
-    print("2. View Students")
-    print("3. Exit")
+    print("2. View Student by ID")
+    print("3. View All Student")
+    print("4. Exit")
 
     opt = int(input("Enter the option: "))
 
     if opt == 1:
         obj.addStudent()
     elif opt == 2:
-        input_id = int(input("Enter the Student id to print details: "))
+        input_id = int(input("Enter the Student ID: "))
         obj.view_stu(input_id)
     elif opt == 3:
-        print("operation end")
+        obj.view_all()
+    elif opt == 4:
+        print("Operation ended")
         break
