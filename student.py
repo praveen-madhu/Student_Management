@@ -49,16 +49,28 @@ while True:
     print("2. View Student by ID")
     print("3. View All Student")
     print("4. Exit")
-
-    opt = int(input("Enter the option: "))
+    try:
+        opt = int(input("Enter the option: "))
+    except ValueError:
+        print("print valid input")
+        continue
 
     if opt == 1:
         obj.addStudent()
     elif opt == 2:
-        input_id = int(input("Enter the Student ID: "))
-        obj.view_stu(input_id)
+        while True:
+            try:
+                input_id = int(input("Enter the Student ID: "))
+                obj.view_stu(input_id)
+                break
+            except:
+                print("Invalid ID, Enter the valid ID")
     elif opt == 3:
         obj.view_all()
     elif opt == 4:
         print("Operation ended")
         break
+    else:
+        print("Invalid option...choose options between 1 to 4 ")
+
+    
