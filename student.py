@@ -1,34 +1,49 @@
+import time as t
 class stu:
     
     def __init__(self):
         self.student = {}
 
     def addStudent(self):
-        self.stu_id = int(input("Enter the roll number: "))
-        self.name = input("Enter the Student name: ")
-        self.mark = int(input("Enter the mark of student: "))
+        #-----FIX THE STRUCTURE AND FIX THE LOOP LIKE INNER AND OUTER LOOP-------------------------------------------
+        #Structure code
+        while True:
+            #1. checking id input valid or not
+            try:
+                self.stu_id = int(input("Enter the roll number: "))
+            except ValueError:
+                print("Invalild ID, Enter the valid ID")
+
+        while True:
+            try:
+                self.stu_id = int(input("Enter the roll number: "))
+            except ValueError:
+                print("Invalid ID, Enter the valid ID")
+                continue
+
+            if self.stu_id in self.student:
+                print("Student ID already presented...")
+                continue
+            else:
+                self.name = input("Enter the Student name: ")
+                try:
+                    self.mark = int(input("Enter the mark of the student: "))
+                except ValueError:
+                    print("print valid mark....")
 
         #grade calculation
-        if self.mark >= 90:
-            self.grade = "A"
-        elif self.mark >= 50:
-            self.grade = "Pass"
-        else:
-            self.grade = "Fail"
-            
-        #storing the information
-        self.student[self.stu_id] = {"name": self.name,"mark": self.mark, "grade" : self.grade}
-        
+                if self.mark >= 90:
+                    self.grade = "A"
+                elif self.mark >= 50:
+                    self.grade = "Pass"
+                else:
+                    self.grade = "Fail"
+                            
+                #storing the information
+                self.student[self.stu_id] = {"name": self.name,"mark": self.mark, "grade" : self.grade}
+                break
+       
     def view_stu(self,input_id):
-        # self.input_id = input_id
-        # for i,j in self.student.items():
-        #     if self.input_id != i:
-        #         print("no id found")
-        #     if self.input_id == i:
-        #         print(f"Student Roll Number: {i}")
-        #         for k in j:
-        #             print(k.title(),j[k] , end="|")
-        #         print()
         if input_id in self.student:
             data = self.student[input_id]
             print(f"\nStudent Roll Number: {input_id}")
@@ -42,6 +57,7 @@ class stu:
 
         for id,data in self.student.items():
             print(f"Student Roll: {id} | Name: {data["name"]} | Mark: {data["mark"]} | Grade: {data["grade"]}")
+            t.sleep(0.5)
             
 obj = stu()
 while True:
